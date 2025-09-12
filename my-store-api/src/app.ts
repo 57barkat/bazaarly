@@ -18,16 +18,15 @@ app.use(cors());
 // 📝 HTTP request logging (to stdout)
 app.use(morgan('dev'));
 
-// 📦 Parse JSON
+
 app.use(express.json());
 
-// 📌 Custom logger middleware (our own)
 app.use(logger);
 
-// 🚏 Routes
+
 app.use('/api', routes);
 
-// ⚠️ Global error handler
+
 app.use(errorHandler);
 
 export default app;
