@@ -1,4 +1,5 @@
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+ import './globals.css';
+  function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
@@ -10,3 +11,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
+module.exports = RootLayout

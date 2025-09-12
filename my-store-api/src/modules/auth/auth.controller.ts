@@ -6,7 +6,7 @@ export const login = async (req: Request, res: Response) => {
     const { email, password } = req.body;
     const token = await authService.login(email, password);
 
-    res.json({ token });
+    res.json({ token  , email });
   } catch (err: any) {
     res.status(401).json({ message: err.message });
   }
