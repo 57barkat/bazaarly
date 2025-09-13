@@ -1,15 +1,18 @@
- import './globals.css';
-  function RootLayout({ children }: { children: React.ReactNode }) {
+import type { Metadata } from 'next';
+import './globals.css';
+import { Providers } from './providers';
+
+export const metadata: Metadata = {
+  title: 'Barkat Store',
+  description: 'Next.js + Redux Toolkit Auth',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <header className="p-4 shadow">
-          <h1 className="text-xl font-bold">MyStore</h1>
-        </header>
-        <main className="p-4">{children}</main>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
 }
-
-module.exports = RootLayout

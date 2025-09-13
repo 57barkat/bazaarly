@@ -1,23 +1,9 @@
-import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
-
-const getCurrentUser = () => ({
-  isLoggedIn: true,
-  role: 'admin', 
-});
+import ProtectedRoute from '@/pages/ProtectedRoute';
+import { Providers } from '@/app/providers';
 
 type Props = { children: ReactNode };
 
 export default function AdminLayout({ children }: Props) {
-  const user = getCurrentUser();
-
-  if (!user.isLoggedIn) {
-    redirect('/login'); 
-  }
-
-  if (user.role !== 'admin' && user.role !== 'superAdmin') {
-    redirect('/'); 
-  }
-
-  return <>{children}</>;
+  return <ProtectedRoute allowedRoles={['admin']}>{children} </ProtectedRoute>;
 }

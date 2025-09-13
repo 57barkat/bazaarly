@@ -27,7 +27,7 @@ export default function Form<T extends FieldValues>({
         />
       ))}
 
-      <Button type="submit" label={buttonText} />
+      <Button type="submit" variant="primary" label={buttonText} />
     </form>
   )
 }
