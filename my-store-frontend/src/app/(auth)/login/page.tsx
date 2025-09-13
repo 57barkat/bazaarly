@@ -1,37 +1,17 @@
-"use client";
+'use client';
 
-import Form from "@/components/forms/Form";
-import { AppDispatch, RootState } from "@/store/store";
-import { LoginFormValues } from "@/types/globalTypesFile";
-import { useSelector, useDispatch } from "react-redux";
-import { useRouter } from "next/navigation"; 
-import { login } from "@/features/auth/authSlice"; 
+import Form from '@/components/forms/Form';
+import { useLoginForm } from '@/hooks/useLoginForm';
 
 export default function LoginPage() {
-  const dispatch = useDispatch<AppDispatch>();
-  const { status, error } = useSelector((state: RootState) => state.auth);
-  const router = useRouter();
-
-  const handleLogin = async (data: LoginFormValues) => {
-    const result = await dispatch(login(data));
-    console.log(result)
-    if (login.fulfilled.match(result)) {
-      router.push("/");
-    }
-  };
+  const { formConfig, error, storeNote } = useLoginForm();
 
   return (
-    <div className="flex items-center justify-center h-screen">
-      <Form<LoginFormValues>
-        title="Login"
-        buttonText={status === "loading" ? "Logging in..." : "Login"}
-        fields={[
-          { name: "email", type: "email", placeholder: "Enter your email" },
-          { name: "password", type: "password", placeholder: "Enter your password" },
-        ]}
-        onSubmit={handleLogin}
-      />
+    <div className="flex flex-col items-center justify-center h-full gap-4">
+      <h1 className="text-3xl font-bold text-gray-700 mb-4">Welcome Back</h1>
+      <Form {...formConfig} />
       {error && <p className="text-red-500 mt-2">{error}</p>}
+      {storeNote}
     </div>
   );
 }

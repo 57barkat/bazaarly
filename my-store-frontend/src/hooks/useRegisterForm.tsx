@@ -1,0 +1,35 @@
+import { RegisterFields } from '@/features/register/types';
+import { useRegister } from './useRegister';
+import ContactNote from '@/components/ContactNote/ContactNote';
+import React from 'react';
+import Link from 'next/link';
+
+export const useRegisterForm = () => {
+  const { handleRegister, status, error } = useRegister();
+
+  const formConfig = {
+    title: 'Sign Up',
+    buttonText: status === 'loading' ? 'Registering...' : 'Register',
+    fields: [
+      { name: 'name', type: 'text', placeholder: 'Enter your name' },
+      { name: 'email', type: 'email', placeholder: 'Enter your email' },
+      { name: 'password', type: 'password', placeholder: 'Enter your password' },
+      { name: 'role', type: 'text', value: 'user', disabled: true },
+    ] as { name: keyof RegisterFields; type: string; placeholder: string; disabled?: boolean }[],
+    onSubmit: handleRegister,
+  };
+
+  const storeNote: React.ReactNode = (
+    <div className="text-center mt-2 space-y-1">
+      <ContactNote />
+      <p className="text-sm text-gray-500">
+        Already have an account?{' '}
+        <Link href="/login" className="text-blue-500 hover:underline">
+          Login
+        </Link>
+      </p>
+    </div>
+  );
+
+  return { formConfig, error, storeNote };
+};
