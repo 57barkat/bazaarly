@@ -2,6 +2,7 @@
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 import { RootState } from '@/store/store';
+import { useEffect } from 'react';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -14,8 +15,13 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
 
   if (status === 'loading') return <div>Loading...</div>;
 
+  useEffect(() => {
+    if (!user) {
+      router.replace('/login');
+    }
+  }, [user, router]);
+
   if (!user) {
-    router.replace('/login');
     return null;
   }
 
