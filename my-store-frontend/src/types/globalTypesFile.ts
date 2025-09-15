@@ -1,19 +1,19 @@
 import { ButtonHTMLAttributes, InputHTMLAttributes } from 'react';
-import { FieldValues, SubmitHandler } from 'react-hook-form';
+import { RegisterOptions, FieldValues, Path, SubmitHandler } from 'react-hook-form';
 
-export interface Field {
-  name: string;
+export interface Field<T extends FieldValues = any> {
+  name: Path<T>;
   type: string;
   placeholder: string;
   disabled?: boolean;
   value?: string;
+  validation?: RegisterOptions<T, Path<T>>;
 }
 
 export interface FormProps<T extends FieldValues = any> {
   title: string;
   buttonText: string;
-  fields?: Field[];
-
+  fields?: Field<T>[];
   onSubmit: SubmitHandler<T>;
 }
 export type LoginFormValues = {
