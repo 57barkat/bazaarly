@@ -12,17 +12,13 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 min-h-screen relative">
+      <body className="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 flex flex-col min-h-screen">
         <Providers>
-          <div className="fixed top-0 left-0 w-full z-50">
-            <Header />
-          </div>
+          <Header />
 
-          <main className="pt-[72px] pb-[64px] min-h-screen">{children}</main>
+          <main className="flex-grow">{children}</main>
 
-          <div className="fixed bottom-0 left-0 w-full z-50">
-            <Footer />
-          </div>
+          <Footer />
         </Providers>
       </body>
     </html>
