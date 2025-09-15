@@ -8,7 +8,6 @@ export interface User {
 
 export interface AuthState {
   user: User | null;
-  token: string | null;
   status: 'idle' | 'loading' | 'succeeded' | 'failed';
   error: string | null;
 }
@@ -20,5 +19,4 @@ export interface LoginCredentials {
 
 export interface LoginResponse {
   user: User;
-  token: string;
 }

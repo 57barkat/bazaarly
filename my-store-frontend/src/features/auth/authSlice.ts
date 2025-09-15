@@ -1,10 +1,9 @@
+import { getCurrentUserAPI, loginAPI, logoutAPI } from './authAPI';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { AuthState, LoginCredentials, LoginResponse } from './types';
-import { loginAPI, logoutAPI } from './authAPI';
 
 const initialState: AuthState = {
   user: null,
-  token: null,
   status: 'idle',
   error: null,
 };
@@ -13,9 +12,22 @@ export const login = createAsyncThunk<LoginResponse, LoginCredentials>(
   'auth/login',
   async (credentials, thunkAPI) => {
     try {
-      return await loginAPI(credentials);
+      const response = await loginAPI(credentials);
+      return response;
     } catch (err: any) {
       return thunkAPI.rejectWithValue(err.response?.data || 'Login failed');
+    }
+  },
+);
+
+export const fetchUser = createAsyncThunk<{ user: any }, void>(
+  'auth/fetchUser',
+  async (_, thunkAPI) => {
+    try {
+      const response = await getCurrentUserAPI();
+      return response;
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue('Not authenticated');
     }
   },
 );
@@ -35,6 +47,7 @@ const authSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+
       .addCase(login.pending, (state) => {
         state.status = 'loading';
         state.error = null;
@@ -42,15 +55,26 @@ const authSlice = createSlice({
       .addCase(login.fulfilled, (state, action) => {
         state.status = 'succeeded';
         state.user = action.payload.user;
-        state.token = action.payload.token;
       })
       .addCase(login.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.payload as string;
       })
+
+      .addCase(fetchUser.pending, (state) => {
+        state.status = 'loading';
+      })
+      .addCase(fetchUser.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.user = action.payload.user;
+      })
+      .addCase(fetchUser.rejected, (state) => {
+        state.status = 'failed';
+        state.user = null;
+      })
+
       .addCase(logout.fulfilled, (state) => {
         state.user = null;
-        state.token = null;
         state.status = 'idle';
       });
   },

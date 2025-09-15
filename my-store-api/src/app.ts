@@ -2,6 +2,7 @@ import express, { Application } from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 
 import routes from './routes';
 import { logger } from './middleware/logger';
@@ -15,13 +16,23 @@ app.use(
     referrerPolicy: { policy: 'no-referrer' },
   }),
 );
-
-// 🌍 Enable CORS (customize origins later if needed)
+app.use('/api/auth/me', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('Surrogate-Control', 'no-store');
+  next();
+});
+// 🌍 Enable CORS
 app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 
-// 📝 HTTP request logging (to stdout)
+// 📝 Logger
 app.use(morgan('dev'));
 
+// 🥠 Parse cookies
+app.use(cookieParser()); // 👈 must come before your routes
+
+// 📦 JSON
 app.use(express.json());
 
 app.use(logger);

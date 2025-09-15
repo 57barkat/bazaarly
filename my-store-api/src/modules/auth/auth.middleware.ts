@@ -2,18 +2,23 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
-  const header = req.headers.authorization;
+  const token = req.cookies?.token as string | undefined;
 
-  if (!header?.startsWith('Bearer ')) {
+  if (!token) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 
   try {
-    const token = header.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET as string);
-    (req as any).user = decoded; 
+    const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as {
+      userId: string;
+      role: string;
+      iat?: number;
+      exp?: number;
+    };
+
+    (req as any).user = { id: decoded.userId, role: decoded.role };
     next();
-  } catch {
+  } catch (err) {
     return res.status(401).json({ message: 'Invalid or expired token' });
   }
 };

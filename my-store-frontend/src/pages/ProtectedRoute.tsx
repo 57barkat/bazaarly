@@ -1,29 +1,28 @@
 'use client';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 import { RootState } from '@/store/store';
-import { User } from '@/features/auth/types';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  allowedRoles?: User['role'][];
+  allowedRoles?: string[];
 }
 
 export default function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
-  const { token, user } = useSelector((state: RootState) => state.auth);
+  const { user, status } = useSelector((state: RootState) => state.auth);
   const router = useRouter();
 
-  useEffect(() => {
-    if (!token) {
-      router.replace('/login');
-    } else if (allowedRoles && user && !allowedRoles.includes(user.role)) {
-      router.replace('/unauthorized');
-    }
-  }, [token, user, allowedRoles, router]);
+  if (status === 'loading') return <div>Loading...</div>;
 
-  if (!token) return null;
-  if (allowedRoles && user && !allowedRoles.includes(user.role)) return null;
+  if (!user) {
+    router.replace('/login');
+    return null;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    router.replace('/unauthorized');
+    return null;
+  }
 
   return <>{children}</>;
 }
