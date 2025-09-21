@@ -23,16 +23,13 @@ app.use('/api/auth/me', (req, res, next) => {
   res.setHeader('Surrogate-Control', 'no-store');
   next();
 });
-// 🌍 Enable CORS
+
 app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 
-// 📝 Logger
 app.use(morgan('dev'));
 
-// 🥠 Parse cookies
-app.use(cookieParser()); // 👈 must come before your routes
+app.use(cookieParser());
 
-// 📦 JSON
 app.use(express.json());
 
 app.use(logger);

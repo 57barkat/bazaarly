@@ -8,7 +8,6 @@ export const createUser = async (data: CreateUserDTO) => {
   return userRepository.create({
     ...data,
     password: hashedPassword,
-    role: data.role || 'user',
   });
 };
 

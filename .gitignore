@@ -16,7 +16,6 @@ pids
 *.pid.lock
 
 # Environment variables
-.env
 .env.*.local
 
 # Build output
@@ -35,6 +34,5 @@ Thumbs.db
 
 # Editor settings
 .idea/
-.vscode/
 *.swp
-.env.local
+config.bat

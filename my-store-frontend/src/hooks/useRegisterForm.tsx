@@ -47,7 +47,7 @@ export const useRegisterForm = () => {
       {
         name: 'role',
         type: 'text',
-        value: 'user',
+        value: 'CUSTOMER',
         disabled: true,
       },
     ] as { name: keyof RegisterFields; type: string; placeholder: string; validation?: any }[],
